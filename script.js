@@ -6,31 +6,31 @@ const gifts = [
     message: "Because I know you're a gamer ♡",
     description: "$20 Steam gift card",
     link: "",
-    redemption: "Gift card code: add your code here when you have it."
+    redemption: "Gift card code: adding code when I have it."
   },
   {
     name: "Quagsire",
     image: "images/quagsire.png",
-    message: "A little something for your favorite happy water friend ♡",
-    description: "Quagsire surprise — gift details coming soon!",
+    message: "Wawawawaaa ♡",
+    description: "Gift details coming soon",
     link: "",
-    redemption: "Add the gift details or redemption info here."
+    redemption: "Adding gift details/redemption soon"
   },
   {
     name: "Pinball",
     image: "images/pinball-machine.png",
-    message: "For when you feel like chasing a high score ♡",
-    description: "Pinball surprise — gift details coming soon!",
+    message: "Always getting those skillshots ♡",
+    description: "Gift details coming soon",
     link: "",
-    redemption: "Add the gift details or redemption info here."
+    redemption: "Adding gift details/redemption soon"
   },
   {
     name: "Penguins",
     image: "images/penguin.png",
-    message: "A tiny penguin-sized bit of Christmas cheer ♡",
-    description: "Penguin surprise — gift details coming soon!",
+    message: "Ur my favorite pingu ♡",
+    description: "Gift details coming soon",
     link: "",
-    redemption: "Add the gift details or redemption info here."
+    redemption: "Adding gift details/redemption soon"
   }
 ];
 
