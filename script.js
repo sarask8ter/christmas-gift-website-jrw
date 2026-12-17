@@ -12,7 +12,7 @@ const gifts = [
     name: "Quagsire",
     image: "images/quagsire.png",
     message: "Wawawawaaa ♡",
-    description: "Gift details coming soon",
+    description: "$20 Waldos Gift Card",
     link: "",
     redemption: "Adding gift details/redemption soon"
   },
@@ -25,7 +25,7 @@ const gifts = [
     redemption: "Adding gift details/redemption soon"
   },
   {
-    name: "Penguins",
+    name: "Pingu",
     image: "images/penguin.png",
     message: "Ur my favorite pingu ♡",
     description: "Gift details coming soon",
