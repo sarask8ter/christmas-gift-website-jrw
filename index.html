@@ -47,7 +47,10 @@
     <p class="gift-redemption" id="gift-redemption"></p>
     <button class="close-button" id="close-dialog-bottom" type="button">Go back</button>
   </dialog>
-  <audio class="music-player" controls>
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="Play music" title="Play music">
+    <span id="music-icon" aria-hidden="true">♪</span>
+  </button>
+  <audio id="background-music" loop preload="auto" playsinline>
     <source src="sound/Bing Crosby The Andrews Sisters Mele Kalikimaka.mp3" type="audio/mpeg">
     Your browser does not support the audio element.
   </audio>

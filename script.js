@@ -39,6 +39,67 @@ const collection = document.querySelector("#collection");
 const presentButton = document.querySelector("#open-present");
 const giftGrid = document.querySelector("#gift-grid");
 const giftDialog = document.querySelector("#gift-dialog");
+const backgroundMusic = document.querySelector("#background-music");
+const musicToggle = document.querySelector("#music-toggle");
+const musicIcon = document.querySelector("#music-icon");
+
+// Keep the music gentle by default. The same audio element stays alive across both screens.
+backgroundMusic.volume = 0.25;
+
+function updateMusicButton() {
+  const isPlaying = !backgroundMusic.paused && !backgroundMusic.muted;
+  musicIcon.textContent = isPlaying ? "♫" : "♪";
+  musicToggle.classList.toggle("is-playing", isPlaying);
+
+  const buttonLabel = backgroundMusic.paused
+    ? "Play music"
+    : backgroundMusic.muted
+      ? "Unmute music"
+      : "Mute music";
+  musicToggle.setAttribute("aria-label", buttonLabel);
+  musicToggle.title = buttonLabel;
+}
+
+function removeFirstInteractionListeners() {
+  document.removeEventListener("pointerdown", startMusicAfterInteraction);
+  document.removeEventListener("keydown", startMusicAfterInteraction);
+}
+
+function startMusic() {
+  // Browsers may reject this until the visitor has interacted with the page.
+  backgroundMusic.play().catch(() => {
+    updateMusicButton();
+  });
+}
+
+function startMusicAfterInteraction(event) {
+  // The music button handles its own click so it does not immediately toggle the music back off.
+  if (event.target instanceof Element && event.target.closest("#music-toggle")) return;
+  startMusic();
+  removeFirstInteractionListeners();
+}
+
+backgroundMusic.addEventListener("play", () => {
+  updateMusicButton();
+  removeFirstInteractionListeners();
+});
+backgroundMusic.addEventListener("pause", updateMusicButton);
+backgroundMusic.addEventListener("volumechange", updateMusicButton);
+musicToggle.addEventListener("click", () => {
+  if (backgroundMusic.paused) {
+    backgroundMusic.muted = false;
+    startMusic();
+  } else {
+    backgroundMusic.muted = !backgroundMusic.muted;
+  }
+  updateMusicButton();
+});
+
+// Try autoplay once. If the browser blocks it, start on the first page interaction instead.
+document.addEventListener("pointerdown", startMusicAfterInteraction);
+document.addEventListener("keydown", startMusicAfterInteraction);
+startMusic();
+updateMusicButton();
 
 // Build the four clickable gift cards from the list above.
 gifts.forEach((gift, index) => {
