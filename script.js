@@ -59,16 +59,38 @@ gifts.forEach((gift, index) => {
   giftGrid.append(card);
 });
 
-// Animate the present, then show the collection after the animation has had time to finish.
+// Keep the click from starting a second copy of the opening animation.
+let isOpening = false;
+
+// Shake, open, fade out the delivery screen, then fade in the collection.
 presentButton.addEventListener("click", () => {
-  if (presentButton.classList.contains("is-opening")) return;
-  presentButton.classList.add("is-opening");
-  makeSparkles();
+  if (isOpening) return;
+  isOpening = true;
+  presentButton.classList.add("is-shaking");
+
+  // Let the small shake finish before the box opens.
   window.setTimeout(() => {
-    landing.hidden = true;
-    collection.hidden = false;
-    document.querySelector("#collection-title").focus?.();
-  }, 650);
+    presentButton.classList.remove("is-shaking");
+    presentButton.classList.add("is-opening");
+    makeSparkles();
+
+    // Start fading away as the lid opens.
+    window.setTimeout(() => {
+      landing.classList.add("is-leaving");
+
+      // Hide the first screen completely before revealing the second one.
+      window.setTimeout(() => {
+        landing.hidden = true;
+        landing.classList.remove("is-leaving");
+        collection.hidden = false;
+        collection.classList.add("is-entering");
+        document.querySelector("#collection-title").focus();
+
+        // Remove the temporary class after its entrance animation finishes.
+        window.setTimeout(() => collection.classList.remove("is-entering"), 600);
+      }, 450);
+    }, 300);
+  }, 320);
 });
 
 function showGift(gift) {

@@ -39,7 +39,13 @@ body::before {
 @keyframes snow-fall { to { transform: translateY(115vh); } }
 
 main { display: grid; min-height: 100svh; place-items: center; padding: 3rem 1rem; }
-.screen { width: min(100%, 760px); animation: appear .55s ease both; }
+.music-player { position: fixed; z-index: 6; bottom: .75rem; left: 50%; width: min(90vw, 340px); transform: translateX(-50%); }
+.screen { width: min(100%, 760px); animation: appear .55s ease both; transition: opacity .45s ease, transform .45s ease; }
+/* The hidden attribute removes a screen from layout completely. */
+.screen[hidden] { display: none !important; }
+.screen.is-leaving { opacity: 0; transform: scale(.98); }
+.screen.is-entering { animation: scene-enter .6s ease both; }
+@keyframes scene-enter { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .landing { display: flex; min-height: 78vh; flex-direction: column; align-items: center; justify-content: center; }
 .eyebrow { margin: 0 0 .75rem; color: var(--green); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; }
 h1, h2 { margin: .1rem 0 .8rem; font-weight: 500; }
@@ -57,6 +63,8 @@ h1 { color: var(--red); font-size: clamp(2.2rem, 7vw, 3.8rem); }
 .big-present:hover .gift-box, .big-present:focus-visible .gift-box { transform: translateY(-6px) rotate(-2deg); }
 .big-present:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
 .big-present.is-opening .gift-box { animation: open-gift .65s ease forwards; }
+.big-present.is-shaking .gift-box { animation: present-shake .32s ease-in-out; }
+@keyframes present-shake { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-5deg); } 40% { transform: rotate(5deg); } 60% { transform: rotate(-4deg); } 80% { transform: rotate(3deg); } }
 @keyframes open-gift { 50% { transform: scale(1.13) rotate(4deg); } 100% { transform: scale(.25) rotate(18deg); opacity: 0; } }
 
 .collection { padding: 2rem 0; }
