@@ -1,0 +1,132 @@
+// Keep all gift details here. Replace the text, image paths, and links as gifts are finalized.
+const gifts = [
+  {
+    name: "Freddy",
+    image: "images/freddy.png",
+    message: "Because I know you're a gamer ♡",
+    description: "$20 Steam gift card",
+    link: "",
+    redemption: "Gift card code: add your code here when you have it."
+  },
+  {
+    name: "Quagsire",
+    image: "images/quagsire.png",
+    message: "A little something for your favorite happy water friend ♡",
+    description: "Quagsire surprise — gift details coming soon!",
+    link: "",
+    redemption: "Add the gift details or redemption info here."
+  },
+  {
+    name: "Pinball",
+    image: "images/pinball-machine.png",
+    message: "For when you feel like chasing a high score ♡",
+    description: "Pinball surprise — gift details coming soon!",
+    link: "",
+    redemption: "Add the gift details or redemption info here."
+  },
+  {
+    name: "Penguins",
+    image: "images/penguin.png",
+    message: "A tiny penguin-sized bit of Christmas cheer ♡",
+    description: "Penguin surprise — gift details coming soon!",
+    link: "",
+    redemption: "Add the gift details or redemption info here."
+  }
+];
+
+const landing = document.querySelector("#landing");
+const collection = document.querySelector("#collection");
+const presentButton = document.querySelector("#open-present");
+const giftGrid = document.querySelector("#gift-grid");
+const giftDialog = document.querySelector("#gift-dialog");
+
+// Build the four clickable gift cards from the list above.
+gifts.forEach((gift, index) => {
+  const card = document.createElement("button");
+  card.className = "gift-card";
+  card.type = "button";
+  card.dataset.giftIndex = index;
+  card.style.animationDelay = `${index * 140}ms`;
+  card.setAttribute("aria-label", `Open the ${gift.name} gift`);
+
+  const image = document.createElement("img");
+  image.src = gift.image;
+  image.alt = "";
+  const name = document.createElement("span");
+  name.textContent = `${gift.name} ♡`;
+  card.append(image, name);
+  card.addEventListener("click", () => showGift(gift));
+  giftGrid.append(card);
+});
+
+// Animate the present, then show the collection after the animation has had time to finish.
+presentButton.addEventListener("click", () => {
+  if (presentButton.classList.contains("is-opening")) return;
+  presentButton.classList.add("is-opening");
+  makeSparkles();
+  window.setTimeout(() => {
+    landing.hidden = true;
+    collection.hidden = false;
+    document.querySelector("#collection-title").focus?.();
+  }, 650);
+});
+
+function showGift(gift) {
+  document.querySelector("#gift-image").src = gift.image;
+  document.querySelector("#gift-image").alt = gift.name;
+  document.querySelector("#gift-title").textContent = gift.name;
+  document.querySelector("#gift-message").textContent = gift.message;
+  document.querySelector("#gift-description").textContent = gift.description;
+  document.querySelector("#gift-redemption").textContent = gift.redemption;
+
+  const link = document.querySelector("#gift-link");
+  if (gift.link) {
+    link.href = gift.link;
+    link.textContent = "Open your gift ↗";
+    link.hidden = false;
+  } else {
+    link.hidden = true;
+    link.removeAttribute("href");
+  }
+  giftDialog.showModal();
+}
+
+document.querySelector("#close-dialog").addEventListener("click", () => giftDialog.close());
+document.querySelector("#close-dialog-bottom").addEventListener("click", () => giftDialog.close());
+
+// The dialog's built-in Escape key support provides another simple way to close it.
+giftDialog.addEventListener("click", (event) => {
+  if (event.target === giftDialog) giftDialog.close();
+});
+
+// A small star burst adds a little feedback without needing a sound file.
+function makeSparkles() {
+  const symbols = ["✦", "✧", "＊", "♡"];
+  for (let index = 0; index < 14; index += 1) {
+    const sparkle = document.createElement("span");
+    sparkle.className = "opening-sparkle";
+    sparkle.textContent = symbols[index % symbols.length];
+    sparkle.style.left = `${45 + Math.random() * 10}vw`;
+    sparkle.style.top = `${42 + Math.random() * 12}vh`;
+    sparkle.style.setProperty("--dx", `${(Math.random() - 0.5) * 300}px`);
+    sparkle.style.setProperty("--dy", `${(Math.random() - 0.7) * 250}px`);
+    document.body.append(sparkle);
+    window.setTimeout(() => sparkle.remove(), 850);
+  }
+}
+
+// On desktop, a few tiny stars follow pointer movement. Ignore touchscreens to keep things light.
+let lastSparkleTime = 0;
+document.addEventListener("pointermove", (event) => {
+  if (event.pointerType === "touch" || Date.now() - lastSparkleTime < 90) return;
+  lastSparkleTime = Date.now();
+  const sparkle = document.createElement("span");
+  sparkle.className = "opening-sparkle";
+  sparkle.textContent = "✧";
+  sparkle.style.left = `${event.clientX}px`;
+  sparkle.style.top = `${event.clientY}px`;
+  sparkle.style.setProperty("--dx", `${(Math.random() - 0.5) * 24}px`);
+  sparkle.style.setProperty("--dy", `${-10 - Math.random() * 24}px`);
+  document.body.append(sparkle);
+  window.setTimeout(() => sparkle.remove(), 850);
+});
