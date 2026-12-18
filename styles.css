@@ -43,7 +43,7 @@ main { display: grid; min-height: 100svh; place-items: center; padding: 3rem 1re
 .music-toggle:hover { transform: translateY(-2px) rotate(-5deg); background: #fff; }
 .music-toggle:active { transform: scale(.92); }
 .music-toggle.is-playing { color: var(--red); }
-.screen { width: min(100%, 760px); animation: appear .55s ease both; transition: opacity .45s ease, transform .45s ease; }
+.screen { width: min(100%, 760px); transition: opacity .45s ease, transform .45s ease; }
 /* The hidden attribute removes a screen from layout completely. */
 .screen[hidden] { display: none !important; }
 .screen.is-leaving { opacity: 0; transform: scale(.98); }
