@@ -4,33 +4,35 @@ const gifts = [
     name: "Freddy",
     image: "images/freddy.png",
     message: "Because I know you're a gamer ♡",
-    description: "$20 Steam gift card",
+    description: "$40 Steam gift card",
     link: "",
     redemption: "Gift card code: adding code when I have it."
   },
   {
     name: "Quagsire",
     image: "images/quagsire.png",
-    message: "Wawawawaaa ♡",
-    description: "$20 Waldos Gift Card",
+    message: "Vanicream is expensive so i hope this helps Wawawawaaa♡",
+    description: "$20 Amazon Gift Card ",
     link: "",
     redemption: "Adding gift details/redemption soon"
   },
   {
     name: "Pinball",
     image: "images/pinball-machine.png",
-    message: "Always getting those skillshots ♡",
-    description: "Gift details coming soon",
+    message: "A meal on me for work ♡",
+    description: "$15 Subway",
     link: "",
     redemption: "Adding gift details/redemption soon"
   },
   {
     name: "Pingu",
     image: "images/penguin.png",
-    message: "Ur my favorite pingu ♡",
-    description: "Gift details coming soon",
+    revealType: "photo",
+    revealImage: "images/fav_pic.png",
+    message: "My favorite pic ♡",
+    description: "",
     link: "",
-    redemption: "Adding gift details/redemption soon"
+    redemption: ""
   }
 ];
 
@@ -155,15 +157,29 @@ presentButton.addEventListener("click", () => {
 });
 
 function showGift(gift) {
-  document.querySelector("#gift-image").src = gift.image;
-  document.querySelector("#gift-image").alt = gift.name;
-  document.querySelector("#gift-title").textContent = gift.name;
-  document.querySelector("#gift-message").textContent = gift.message;
-  document.querySelector("#gift-description").textContent = gift.description;
-  document.querySelector("#gift-redemption").textContent = gift.redemption;
+  const isPhotoReveal = gift.revealType === "photo";
+  const image = document.querySelector("#gift-image");
+  const eyebrow = document.querySelector("#gift-eyebrow");
+  const title = document.querySelector("#gift-title");
+  const message = document.querySelector("#gift-message");
+  const description = document.querySelector("#gift-description");
+  const redemption = document.querySelector("#gift-redemption");
+
+  image.src = gift.revealImage || gift.image;
+  image.alt = isPhotoReveal ? gift.message : gift.name;
+  image.classList.toggle("is-photo", isPhotoReveal);
+  eyebrow.hidden = isPhotoReveal;
+  title.textContent = gift.name;
+  title.hidden = isPhotoReveal;
+  message.textContent = gift.message;
+  message.classList.toggle("photo-caption", isPhotoReveal);
+  description.textContent = gift.description;
+  description.hidden = !gift.description;
+  redemption.textContent = gift.redemption;
+  redemption.hidden = !gift.redemption;
 
   const link = document.querySelector("#gift-link");
-  if (gift.link) {
+  if (gift.link && !isPhotoReveal) {
     link.href = gift.link;
     link.textContent = "Open your gift ↗";
     link.hidden = false;

@@ -93,8 +93,10 @@ h1 { color: var(--red); font-size: clamp(2.2rem, 7vw, 3.8rem); }
 .gift-dialog[open] { animation: appear .25s ease both; }
 .dialog-close { position: absolute; top: .4rem; right: .7rem; border: 0; background: none; color: var(--ink); font-size: 2rem; cursor: pointer; }
 .dialog-image { width: 150px; height: 130px; object-fit: contain; }
+.dialog-image.is-photo { display: block; width: auto; height: auto; max-width: 100%; max-height: 55vh; margin: 0 auto; padding: .35rem; border: 1px solid #e8dcc6; border-radius: 10px; background: #fff; box-shadow: 0 5px 14px #493b3218; object-fit: contain; opacity: 1; filter: saturate(1.28) contrast(1.08); mix-blend-mode: normal; }
 .gift-dialog h2 { color: var(--red); font-size: 2rem; }
 .gift-message { font-size: 1.1rem; }
+.gift-message.photo-caption { color: var(--green); font-size: 1.2rem; font-style: italic; }
 .gift-description, .gift-redemption { line-height: 1.5; }
 .gift-link { display: inline-block; margin: .5rem; color: var(--green); }
 .close-button { margin-top: .5rem; padding: .7rem 1.1rem; border: 0; border-radius: 999px; background: var(--green); color: white; font: inherit; cursor: pointer; }
